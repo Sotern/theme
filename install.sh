@@ -16,7 +16,7 @@ check_dep() {
 }
 
 # -------------------------------
-# ПРОВЕРКА И УСТАНОВКА ЗАВИСИМОСТЕЙ
+# ПРОВЕРКА И УСТАНОВКА БАЗОВЫХ ЗАВИСИМОСТЕЙ
 # -------------------------------
 
 echo "=== Проверяю базовые зависимости ==="
@@ -47,10 +47,17 @@ else
 fi
 
 # -------------------------------
-# 1) EXO THEME (WAYLAND)
+# 0) HYPRLAND (AUR)
 # -------------------------------
 
-echo "=== Установка EXO Wayland Theme ==="
+echo "=== Установка Hyprland из AUR ==="
+yay -S --needed --noconfirm hyprland-git hyprpaper-git hypridle-git waybar-hyprland-git wlogout-git swaylock-effects-git
+
+# -------------------------------
+# 1) EXO THEME (WAYLAND) + hyprlock + gpu-screen-recorder
+# -------------------------------
+
+echo "=== Установка EXO Wayland Theme + доп. пакеты ==="
 
 echo "[+] Устанавливаю зависимости EXO..."
 sudo pacman -Sy --noconfirm \
@@ -109,4 +116,4 @@ else
 fi
 
 echo "=== ГОТОВО ==="
-echo "EXO, SDDM, GRUB и доп. пакеты успешно установлены."
+echo "Hyprland, EXO, SDDM, GRUB и доп. пакеты успешно установлены."
